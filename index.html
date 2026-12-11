@@ -525,6 +525,10 @@ const RECIPES = [
   { id: 'drymartini', name: 'Dry Martini', src: 'einkauf', m: 'Gerührt', gl: 'Coupette', ings: [
     B('6 cl', 'gin', 'tanqueray', null, 'ideal: Gin mit 47 %'), B('1,5 cl', 'dry-vermouth', null, "Burschik's Dry"), B('1 Dash', 'bitters-orange', 'angostura-orange'), G('Zitronenzeste')],
     steps: 'Auf Eis sehr kalt rühren, in die gekühlte Coupette abseihen, Zeste darüber ausdrücken.' },
+  { id: 'alalouisiane', name: 'A La Louisiane', src: 'einkauf', m: 'Gerührt', gl: 'Coupette', ings: [
+    B('6 cl', 'rye', 'rittenhouse'), B('2,25 cl', 'sweet-vermouth', 'carpano-antica'), B('1,5 cl', 'other-liqueur', null, 'Bénédictine'),
+    B('1 Barlöffel', 'absinthe', 'absinth'), B('3 Dashes', 'bitters-peychauds', 'peychauds'), G('Orangenzeste')],
+    steps: 'Alle Zutaten auf Eis kalt rühren, in eine gekühlte Coupette abseihen. Original mit Cocktailkirsche, mit Orangenzeste frischer und weniger süß.' },
   { id: 'oldpal', name: 'Old Pal', src: 'einkauf', m: 'Gerührt', gl: 'Coupette', ings: [
     B('3 cl', 'rye', 'rittenhouse'), B('3 cl', 'campari', 'campari'), B('3 cl', 'dry-vermouth', null, "Burschik's Dry")],
     steps: 'Kalt rühren, in die Coupette abseihen.' },
@@ -701,6 +705,7 @@ const DESC = {
   maidensprayer: 'Ein Gebet in Orange und Zitrone, gesprochen in den Zwanzigern, als man noch heimlich trank. Frisch, fruchtig, und doch mit einem Augenzwinkern.',
   cherryslushie: 'Kirschen, im Topf zerfallen, und Apfel, kalt gepresst, treffen auf Gin und Eis. Ein Sommernachmittag, der für vier Gläser reicht.',
   drymartini: 'Kalt wie ein Wintermorgen am Central Park und genauso klar. Eine Bar erkennt man daran, wie sie ihn rührt, einen Gast daran, wie er ihn bestellt.',
+  alalouisiane: 'Ein Manhattan, der in New Orleans einen Sazerac traf und seitdem nach Honig, Kräutern und Anis duftet. Das Hausgetränk eines französischen Restaurants, das längst Geschichte ist.',
   oldpal: 'Ein alter Freund des Boulevardier, der dem Zucker längst abgeschworen hat. Rye, Campari, trockener Wermut und ein Händedruck, der hält.',
   margarita: 'Tequila, Limette und Orange tanzen im Dreieck, und keiner tritt dem anderen auf die Füße. Ein Salzrand, wenn man das Meer mit einladen will.',
   aperolspritz: 'Venedig, fünf Uhr nachmittags, die Sonne steht schräg über dem Kanal. Orange und Bitter perlen im Weinglas, als hätte jemand die Stunde abgefüllt.'
@@ -805,7 +810,7 @@ const ART_OF = {
   fancybrandy: 'grapes', peachrye: 'peach', redbreastof: 'rye', frappe: 'wormwood', b52: 'coffee', americano: 'orange',
   vesper: 'lemon', topaz: 'orange', racketclub: 'juniper', fiftyfifty: 'olive', orangeginsling: 'orange', ginrickey: 'lime',
   hotginsling: 'juniper', maidensprayer: 'lemon', cherryslushie: 'cherry',
-  drymartini: 'olive', oldpal: 'rye', margarita: 'lime', aperolspritz: 'orange'
+  drymartini: 'olive', oldpal: 'rye', alalouisiane: 'wormwood', margarita: 'lime', aperolspritz: 'orange'
 };
 const artSVG = (id) => ART[ART_OF[id]] ? ART_OPEN + ART[ART_OF[id]] + '</svg>' : '';
 
@@ -824,7 +829,7 @@ const FACTS = {
   vesper: ['Kühl + Kräftig', 'London'], topaz: ['Klar + Orangig', 'USA'], racketclub: ['Trocken + Elegant', 'USA'],
   fiftyfifty: ['Weich + Kräutrig', 'London'], orangeginsling: ['Pur + Orangig', 'USA'], ginrickey: ['Herb + Spritzig', 'Washington'],
   hotginsling: ['Warm + Würzig', 'London'], maidensprayer: ['Fruchtig + Frisch', 'USA'], cherryslushie: ['Fruchtig + Eisig', 'Lubitz Hausbar'],
-  oldpal: ['Trocken + Bitter', 'Paris'], margarita: ['Sauer + Salzig', 'Mexiko'], aperolspritz: ['Bitter + Spritzig', 'Venetien']
+  alalouisiane: ['Kräutrig + Würzig', 'New Orleans'], oldpal: ['Trocken + Bitter', 'Paris'], margarita: ['Sauer + Salzig', 'Mexiko'], aperolspritz: ['Bitter + Spritzig', 'Venetien']
 };
 
 /* ---------- Rezepte ---------- */
