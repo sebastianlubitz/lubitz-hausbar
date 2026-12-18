@@ -343,7 +343,7 @@ const KINDS = {
   'rum-light': 'Heller Rum', 'rum-dark': 'Gereifter Rum', 'rum-spiced': 'Spiced Rum',
   'scotch': 'Scotch', 'scotch-peated': 'Scotch, rauchig', 'irish': 'Irish Whiskey', 'rye': 'Rye Whiskey', 'bourbon': 'Bourbon', 'whisky-other': 'Sonstiger Whisky',
   'gin': 'Gin', 'vodka': 'Vodka', 'cognac': 'Cognac / Brandy', 'tequila': 'Tequila', 'absinthe': 'Absinth',
-  'vanilla-liqueur': 'Vanillelikör', 'coffee-liqueur': 'Kaffeelikör', 'cream-liqueur': 'Sahnelikör', 'amaretto': 'Amaretto', 'triple-sec': 'Triple Sec / Curaçao', 'other-liqueur': 'Sonstiger Likör',
+  'vanilla-liqueur': 'Vanillelikör', 'coffee-liqueur': 'Kaffeelikör', 'cream-liqueur': 'Sahnelikör', 'amaretto': 'Amaretto', 'triple-sec': 'Triple Sec / Curaçao', 'benedictine': 'Bénédictine', 'other-liqueur': 'Sonstiger Likör',
   'sweet-vermouth': 'Roter Wermut', 'dry-vermouth': 'Trockener Wermut', 'campari': 'Campari', 'aperol': 'Aperol',
   'bitters-angostura': 'Aromatic Bitters', 'bitters-orange': 'Orange Bitters', 'bitters-peychauds': "Peychaud's", 'bitters-peach': 'Peach Bitters', 'bitters-other': 'Sonstige Bitters',
   'sugar-syrup': 'Zuckersirup', 'fruit-syrup': 'Fruchtsirup', 'other': 'Sonstiges'
@@ -525,10 +525,31 @@ const RECIPES = [
   { id: 'drymartini', name: 'Dry Martini', src: 'einkauf', m: 'Gerührt', gl: 'Coupette', ings: [
     B('6 cl', 'gin', 'tanqueray', null, 'ideal: Gin mit 47 %'), B('1,5 cl', 'dry-vermouth', null, "Burschik's Dry"), B('1 Dash', 'bitters-orange', 'angostura-orange'), G('Zitronenzeste')],
     steps: 'Auf Eis sehr kalt rühren, in die gekühlte Coupette abseihen, Zeste darüber ausdrücken.' },
-  { id: 'alalouisiane', name: 'A La Louisiane', src: 'einkauf', m: 'Gerührt', gl: 'Coupette', ings: [
-    B('6 cl', 'rye', 'rittenhouse'), B('2,25 cl', 'sweet-vermouth', 'carpano-antica'), B('1,5 cl', 'other-liqueur', null, 'Bénédictine'),
+  { id: 'alalouisiane', name: 'A La Louisiane', src: 'vorschlag', m: 'Gerührt', gl: 'Coupette', ings: [
+    B('6 cl', 'rye', 'rittenhouse'), B('2,25 cl', 'sweet-vermouth', 'carpano-antica'), B('1,5 cl', 'benedictine'),
     B('1 Barlöffel', 'absinthe', 'absinth'), B('3 Dashes', 'bitters-peychauds', 'peychauds'), G('Orangenzeste')],
     steps: 'Alle Zutaten auf Eis kalt rühren, in eine gekühlte Coupette abseihen. Original mit Cocktailkirsche, mit Orangenzeste frischer und weniger süß.' },
+
+  /* Mit Bénédictine */
+  { id: 'vieuxcarre', name: 'Vieux Carré', src: 'claude', m: 'Gerührt', gl: 'Tumbler', ings: [
+    B('2,25 cl', 'rye', 'rittenhouse'), B('2,25 cl', 'cognac', 'courvoisier'), B('2,25 cl', 'sweet-vermouth', 'carpano-antica'), B('0,5 cl', 'benedictine'),
+    B('2 Dashes', 'bitters-angostura', 'angostura'), B('2 Dashes', 'bitters-peychauds', 'peychauds'), G('Zitronenzeste')],
+    steps: 'Im Rührglas auf Eis kalt rühren, im Tumbler auf frisches Eis abseihen, Zitronenzeste darüber ausdrücken.' },
+  { id: 'bobbyburns', name: 'Bobby Burns', src: 'claude', m: 'Gerührt', gl: 'Coupette', ings: [
+    ADELPHI(B('5 cl', 'scotch', 'glenfarclas-12')), B('2,5 cl', 'sweet-vermouth', 'carpano-antica'), B('0,75 cl', 'benedictine'), G('Zitronenzeste')],
+    steps: 'Auf Eis kalt rühren, in die gekühlte Coupette abseihen, Zitronenzeste darüber ausdrücken.' },
+  { id: 'montecarlo', name: 'Monte Carlo', src: 'claude', m: 'Gerührt', gl: 'Coupette', ings: [
+    B('6 cl', 'rye', 'rittenhouse'), B('1,5 cl', 'benedictine'), B('2 Dashes', 'bitters-angostura', 'angostura'), G('Zitronenzeste')],
+    steps: 'Auf Eis kalt rühren, in die gekühlte Coupette abseihen, Zitronenzeste darüber ausdrücken.' },
+  { id: 'friscosour', name: 'Frisco Sour', src: 'claude', m: 'Geschüttelt', gl: 'Coupette', ings: [
+    B('5 cl', 'rye', 'rittenhouse'), B('2 cl', 'benedictine'), F('2 cl', 'Zitronensaft'), G('Zitronenzeste')],
+    steps: 'Auf Eis kräftig shaken, in die gekühlte Coupette abseihen, Zitronenzeste.' },
+  { id: 'bandb', name: 'B&B', src: 'claude', m: 'Gebaut', gl: 'Tumbler', ings: [
+    B('3 cl', 'cognac', 'courvoisier'), B('3 cl', 'benedictine')],
+    steps: 'Cognac und Bénédictine im Tumbler verrühren, pur oder auf einem großen Eiswürfel.' },
+  { id: 'chrysanthemum', name: 'Chrysanthemum', src: 'einkauf', m: 'Gerührt', gl: 'Coupette', ings: [
+    B('6 cl', 'dry-vermouth', null, "Burschik's Dry"), B('1,5 cl', 'benedictine'), B('3 Dashes', 'absinthe', 'absinth'), G('Orangenzeste')],
+    steps: 'Auf Eis kalt rühren, in die gekühlte Coupette abseihen, Orangenzeste darüber ausdrücken.' },
   { id: 'oldpal', name: 'Old Pal', src: 'einkauf', m: 'Gerührt', gl: 'Coupette', ings: [
     B('3 cl', 'rye', 'rittenhouse'), B('3 cl', 'campari', 'campari'), B('3 cl', 'dry-vermouth', null, "Burschik's Dry")],
     steps: 'Kalt rühren, in die Coupette abseihen.' },
@@ -705,6 +726,12 @@ const DESC = {
   maidensprayer: 'Ein Gebet in Orange und Zitrone, gesprochen in den Zwanzigern, als man noch heimlich trank. Frisch, fruchtig, und doch mit einem Augenzwinkern.',
   cherryslushie: 'Kirschen, im Topf zerfallen, und Apfel, kalt gepresst, treffen auf Gin und Eis. Ein Sommernachmittag, der für vier Gläser reicht.',
   drymartini: 'Kalt wie ein Wintermorgen am Central Park und genauso klar. Eine Bar erkennt man daran, wie sie ihn rührt, einen Gast daran, wie er ihn bestellt.',
+  vieuxcarre: 'Das alte Viertel von New Orleans in einem Glas: Rye und Cognac, roter Wermut, ein Löffel Klosterlikör und zweierlei Bitters. Jazz im Hinterhof, spät und unverwechselbar.',
+  bobbyburns: 'Ein schottischer Dichter, ein Glas Scotch und ein Hauch Kräuter aus der Normandie. Für die Nacht, in der man Gedichte aufsagt, die man vergessen glaubte.',
+  montecarlo: 'Rye und Bénédictine sitzen am Spieltisch und setzen alles auf Rot. Ein Spritzer Bitters, und das Haus verliert diesmal.',
+  friscosour: 'Nebel zieht von der Bucht herein, und am Tresen wird ein Sour gemischt, der nach Honig und Kräutern schmeckt. San Francisco, frisch und ein bisschen rätselhaft.',
+  bandb: 'Mönche und Cognac, zu gleichen Teilen. Der Digestif für den letzten Kerzenschein, wenn niemand mehr nach dem Dessert fragt.',
+  chrysanthemum: 'Eine Blüte aus trockenem Wermut, in deren Mitte Kräuterhonig glänzt. Ein Hauch Absinth wie Tau am Morgen, leicht und elegant.',
   alalouisiane: 'Ein Manhattan, der in New Orleans einen Sazerac traf und seitdem nach Honig, Kräutern und Anis duftet. Das Hausgetränk eines französischen Restaurants, das längst Geschichte ist.',
   oldpal: 'Ein alter Freund des Boulevardier, der dem Zucker längst abgeschworen hat. Rye, Campari, trockener Wermut und ein Händedruck, der hält.',
   margarita: 'Tequila, Limette und Orange tanzen im Dreieck, und keiner tritt dem anderen auf die Füße. Ein Salzrand, wenn man das Meer mit einladen will.',
@@ -810,7 +837,8 @@ const ART_OF = {
   fancybrandy: 'grapes', peachrye: 'peach', redbreastof: 'rye', frappe: 'wormwood', b52: 'coffee', americano: 'orange',
   vesper: 'lemon', topaz: 'orange', racketclub: 'juniper', fiftyfifty: 'olive', orangeginsling: 'orange', ginrickey: 'lime',
   hotginsling: 'juniper', maidensprayer: 'lemon', cherryslushie: 'cherry',
-  drymartini: 'olive', oldpal: 'rye', alalouisiane: 'wormwood', margarita: 'lime', aperolspritz: 'orange'
+  drymartini: 'olive', oldpal: 'rye', alalouisiane: 'wormwood',
+  vieuxcarre: 'rye', bobbyburns: 'heather', montecarlo: 'lemon', friscosour: 'lemon', bandb: 'grapes', chrysanthemum: 'wormwood', margarita: 'lime', aperolspritz: 'orange'
 };
 const artSVG = (id) => ART[ART_OF[id]] ? ART_OPEN + ART[ART_OF[id]] + '</svg>' : '';
 
@@ -829,6 +857,8 @@ const FACTS = {
   vesper: ['Kühl + Kräftig', 'London'], topaz: ['Klar + Orangig', 'USA'], racketclub: ['Trocken + Elegant', 'USA'],
   fiftyfifty: ['Weich + Kräutrig', 'London'], orangeginsling: ['Pur + Orangig', 'USA'], ginrickey: ['Herb + Spritzig', 'Washington'],
   hotginsling: ['Warm + Würzig', 'London'], maidensprayer: ['Fruchtig + Frisch', 'USA'], cherryslushie: ['Fruchtig + Eisig', 'Lubitz Hausbar'],
+  vieuxcarre: ['Würzig + Kräutrig', 'New Orleans'], bobbyburns: ['Malzig + Kräutrig', 'New York'], montecarlo: ['Kräftig + Honigsüß', 'USA'],
+  friscosour: ['Sauer + Kräutrig', 'San Francisco'], bandb: ['Warm + Honigsüß', 'New York'], chrysanthemum: ['Leicht + Floral', 'London'],
   alalouisiane: ['Kräutrig + Würzig', 'New Orleans'], oldpal: ['Trocken + Bitter', 'Paris'], margarita: ['Sauer + Salzig', 'Mexiko'], aperolspritz: ['Bitter + Spritzig', 'Venetien']
 };
 
